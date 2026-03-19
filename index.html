@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proyecto Final - Materias Básicas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header>
+        <h1>Materias Básicas</h1>
+        <nav>
+        <ul>
+            <li><a href="#matematica">Matemática</a></li>
+            <li><a href="#literatura">Literatura</a></li>
+        </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN MATEMÁTICA -->
+    <section id="matematica">
+        <h2>🧮 Calculadora Básica</h2>
+
+        <div class="calculadora">
+        <input type="number" id="num1" placeholder="Número 1">
+        <input type="number" id="num2" placeholder="Número 2">
+
+        <div class="botones">
+            <button id="sumar">+</button>
+            <button id="restar">-</button>
+            <button id="multiplicar">*</button>
+            <button id="dividir">/</button>
+        </div>
+
+        <h3>Resultado: <span id="resultado">0</span></h3>
+        </div>
+    </section>
+
+    <!-- SECCIÓN LITERATURA -->
+    <section id="literatura">
+        <h2>📚 Lista de Libros</h2>
+
+        <div class="form-libro">
+        <input type="text" id="libroInput" placeholder="Nombre del libro">
+
+        <select id="genero">
+            <option value="Ficción">Ficción</option>
+            <option value="No Ficción">No Ficción</option>
+            <option value="Ciencia">Ciencia</option>
+            <option value="Historia">Historia</option>
+        </select>
+
+        <button id="agregarLibro">Agregar</button>
+        </div>
+
+        <h3>Lista:</h3>
+        <ul id="listaLibros"></ul>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Proyecto Final - JavaScript</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+
+</body>
+</html>
