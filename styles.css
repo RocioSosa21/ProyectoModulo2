@@ -68,44 +68,6 @@ h2 {
 }
 
 /* =======================
-CALCULADORA
-======================= */
-.calculadora {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.calculadora input {
-    padding: 10px;
-    margin: 10px;
-    width: 200px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-}
-
-.botones {
-    margin: 15px 0;
-}
-
-.botones button {
-    padding: 10px 15px;
-    margin: 5px;
-    border: none;
-    border-radius: 5px;
-    background-color: #3498db;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.botones button:hover {
-    background-color: #2980b9;
-    transform: scale(1.1);
-}
-
-/* =======================
 LITERATURA
 ======================= */
 .form-libro {
@@ -187,3 +149,157 @@ footer {
     margin-top: 20px;
 }
 
+/* =======================
+INICIO (INDEX)
+======================= */
+.inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* CONTENIDO PRINCIPAL */
+.contenido {
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.texto h2 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.contenido p {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.imagen-inicio {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.imagen-inicio:hover {
+    transform: scale(1.1);
+}
+
+/* =======================
+TABLA HERRAMIENTAS
+======================= */
+.herramientas {
+    margin-top: 20px;
+    width: 80%;
+}
+
+.herramientas table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.herramientas th,
+.herramientas td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.herramientas th {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.herramientas a {
+    color: #1abc9c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.herramientas a:hover {
+    text-decoration: underline;
+}
+
+/* =======================
+CALCULADORA IPHONE
+======================= */
+.calc-iphone {
+    width: 280px;
+    margin: auto;
+    background: #2c3e50;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Pantalla */
+#pantalla {
+    background: black;
+    color: white;
+    font-size: 32px;
+    text-align: right;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+/* Grid botones */
+.calc-botones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Botones generales */
+.calc-botones button {
+    padding: 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: #ecf0f1;
+    transition: 0.2s;
+}
+
+/* Hover */
+.calc-botones button:hover {
+    transform: scale(1.1);
+}
+
+/* Operadores */
+.btn-op {
+    background: #1abc9c;
+    color: white;
+}
+
+/* Igual */
+.igual {
+    background: #3498db;
+    color: white;
+}
+
+/* Botón 0 más grande */
+.cero {
+    grid-column: span 2;
+    border-radius: 40px;
+}
+
+.calc-botones button {
+    color: #2c3e50; /* 👈 texto oscuro */
+}

@@ -12,58 +12,58 @@
         <h1>Materias Básicas</h1>
         <nav>
         <ul>
-            <li><a href="#matematica">Matemática</a></li>
-            <li><a href="#literatura">Literatura</a></li>
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./matematica.html">Matemática</a></li>
+            <li><a href="./literatura.html">Literatura</a></li>
         </ul>
         </nav>
     </header>
+    <main class="inicio">
+        <section class="contenido">
+            <img src="https://i.pinimg.com/1200x/a6/f7/9b/a6f79b0890bb031315f443db8f51592b.jpg" alt="Estudio" class="imagen-inicio">
+            <div class="texto">
+                <h2>Materias Básicas</h2>
+                <p>
+                    Esta página te ayudará con tus materias básicas. Se divide en 2 secciones principales:
+                    <br><br>
+                    <strong>Matemática</strong>, que te permitirá hacer operaciones básicas a través de una calculadora integrada y también cuenta con un enlace a una graficadora de funciones para resolver ejercicios más complejos.
+                    <br><br>
+                    <strong>Literatura</strong>, la cual te permitirá cargar los libros que deseas leer, marcarlos como leídos, organizarlos por género y eliminarlos fácilmente.
+                    <br><br>
+                    También a continuación se dejarán algunas herramientas que ayudarán con tu estudio.
+                    <br><br>
+                    <strong>¡A estudiar!</strong>
+                </p>
+            </div>
+        </section>
 
-    <!-- SECCIÓN MATEMÁTICA -->
-    <section id="matematica">
-        <h2>🧮 Calculadora Básica</h2>
+        <!-- SECCION DE HERRAMIENTAS -->
+        <section class="herramientas">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plataforma IA que te ayudará con el estudio:</th>
+                        <th>Enlace</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ChatGPT</td>
+                        <td><a href="https://chat.openai.com" target="_blank">Ir</a></td>
+                    </tr>
+                    <tr>
+                        <td>ChatPDF</td>
+                        <td><a href="https://www.chatpdf.com" target="_blank">Ir</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
 
-        <div class="calculadora">
-        <input type="number" id="num1" placeholder="Número 1">
-        <input type="number" id="num2" placeholder="Número 2">
-
-        <div class="botones">
-            <button id="sumar">+</button>
-            <button id="restar">-</button>
-            <button id="multiplicar">*</button>
-            <button id="dividir">/</button>
-        </div>
-
-        <h3>Resultado: <span id="resultado">0</span></h3>
-        </div>
-    </section>
-
-    <!-- SECCIÓN LITERATURA -->
-    <section id="literatura">
-        <h2>📚 Lista de Libros</h2>
-
-        <div class="form-libro">
-        <input type="text" id="libroInput" placeholder="Nombre del libro">
-
-        <select id="genero">
-            <option value="Ficción">Ficción</option>
-            <option value="No Ficción">No Ficción</option>
-            <option value="Ciencia">Ciencia</option>
-            <option value="Historia">Historia</option>
-        </select>
-
-        <button id="agregarLibro">Agregar</button>
-        </div>
-
-        <h3>Lista:</h3>
-        <ul id="listaLibros"></ul>
-    </section>
-
-    <!-- FOOTER -->
     <footer>
-        <p>Proyecto Final - JavaScript</p>
+        <p>Proyecto Final Modulo 2 - JavaScript</p>
     </footer>
 
-    <!-- JS -->
     <script src="app.js"></script>
 
 </body>

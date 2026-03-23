@@ -1,60 +1,3 @@
-
-// =======================
-// 🧮 CALCULADORA
-// =======================
-
-// Capturar elementos
-const num1 = document.getElementById("num1");
-const num2 = document.getElementById("num2");
-const resultado = document.getElementById("resultado");
-
-// Botones
-const btnSumar = document.getElementById("sumar");
-const btnRestar = document.getElementById("restar");
-const btnMultiplicar = document.getElementById("multiplicar");
-const btnDividir = document.getElementById("dividir");
-
-// Función calcular
-function calcular(operacion) {
-    const valor1 = parseFloat(num1.value);
-    const valor2 = parseFloat(num2.value);
-
-    if (isNaN(valor1) || isNaN(valor2)) {
-        resultado.textContent = "Error";
-        return;
-}
-
-    let res;
-
-    switch (operacion) {
-        case "+":
-        res = valor1 + valor2;
-        break;
-        case "-":
-        res = valor1 - valor2;
-        break;
-        case "*":
-        res = valor1 * valor2;
-        break;
-        case "/":
-        if (valor2 === 0) {
-            resultado.textContent = "No se puede dividir por 0";
-            return;
-        }
-        res = valor1 / valor2;
-        break;
-}
-
-    resultado.textContent = res;
-}
-
-// Eventos
-btnSumar.addEventListener("click", () => calcular("+"));
-btnRestar.addEventListener("click", () => calcular("-"));
-btnMultiplicar.addEventListener("click", () => calcular("*"));
-btnDividir.addEventListener("click", () => calcular("/"));
-
-
 // =======================
 // 📚 LISTA DE LIBROS
 // =======================
@@ -65,64 +8,101 @@ const genero = document.getElementById("genero");
 const btnAgregar = document.getElementById("agregarLibro");
 const lista = document.getElementById("listaLibros");
 
-// Array para guardar libros
-let libros = [];
+if (inputLibro && genero && btnAgregar && lista) {
 
-// Función agregar libro
-function agregarLibro() {
-    const nombreLibro = inputLibro.value.trim();
-    const tipoGenero = genero.value;
+    let libros = [];
 
-    if (nombreLibro === "") {
-        alert("Escribe un libro");
-        return;
-    }
+    function agregarLibro() {
+        const nombreLibro = inputLibro.value.trim();
+        const tipoGenero = genero.value;
 
-    const libro = {
-        nombre: nombreLibro,
-        genero: tipoGenero,
-        leido: false
-    };
+        if (nombreLibro === "") {
+            alert("Escribe un libro");
+            return;
+        }
 
-    libros.push(libro);
-    renderizarLibros();
+        const libro = {
+            nombre: nombreLibro,
+            genero: tipoGenero,
+            leido: false
+        };
 
-    inputLibro.value = "";
-    }
-
-// Renderizar lista
-function renderizarLibros() {
-    lista.innerHTML = "";
-
-    libros.forEach((libro, index) => {
-    const li = document.createElement("li");
-
-    li.textContent = `${libro.nombre} - (${libro.genero})`;
-
-    // Marcar como leído
-    if (libro.leido) {
-        li.style.textDecoration = "line-through";
-    }
-
-    li.addEventListener("click", () => {
-        libro.leido = !libro.leido;
+        libros.push(libro);
         renderizarLibros();
-    });
 
-    // Botón eliminar
-    const btnEliminar = document.createElement("button");
-    btnEliminar.textContent = "Eliminar";
+        inputLibro.value = "";
+    }
 
-    btnEliminar.addEventListener("click", (e) => {
-      e.stopPropagation(); // evita que se marque como leído
-        libros.splice(index, 1);
-        renderizarLibros();
-    });
+    function renderizarLibros() {
+        lista.innerHTML = "";
 
-    li.appendChild(btnEliminar);
-    lista.appendChild(li);
-    });
+        libros.forEach((libro, index) => {
+            const li = document.createElement("li");
+
+            li.textContent = `${libro.nombre} - (${libro.genero})`;
+
+            if (libro.leido) {
+                li.style.textDecoration = "line-through";
+            }
+
+            li.addEventListener("click", () => {
+                libro.leido = !libro.leido;
+                renderizarLibros();
+            });
+
+            const btnEliminar = document.createElement("button");
+            btnEliminar.textContent = "Eliminar";
+
+            btnEliminar.addEventListener("click", (e) => {
+                e.stopPropagation();
+                libros.splice(index, 1);
+                renderizarLibros();
+            });
+
+            li.appendChild(btnEliminar);
+            lista.appendChild(li);
+        });
+    }
+
+    btnAgregar.addEventListener("click", agregarLibro);
 }
 
-// Evento agregar
-btnAgregar.addEventListener("click", agregarLibro);
+
+// =======================
+// NUEVA CALCULADORA
+// =======================
+
+const pantalla = document.getElementById("pantalla");
+
+if (pantalla) {
+    const botones = document.querySelectorAll(".calc-botones button");
+    let operacion = "";
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", () => {
+            const valor = boton.textContent;
+
+            if (valor === "C") {
+                operacion = "";
+                pantalla.textContent = "0";
+            } 
+            else if (valor === "←") {
+                operacion = operacion.slice(0, -1);
+                pantalla.textContent = operacion || "0";
+            } 
+            else if (valor === "=") {
+                try {
+                    operacion = eval(operacion).toString();
+                    pantalla.textContent = operacion;
+                } catch {
+                    pantalla.textContent = "Error";
+                    operacion = "";
+                }
+            } 
+            else {
+                operacion += valor;
+                pantalla.textContent = operacion;
+            }
+        });
+    });
+}
