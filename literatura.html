@@ -23,21 +23,32 @@
     <section id="literatura">
         <h2>📚 Lista de Libros</h2>
 
+        <!-- 🔹 CREAR Y SELECCIONAR LISTA -->
+        <div class="listas">
+            <input type="text" id="nombreLista" placeholder="Nombre de la lista">
+            <button id="crearLista">Crear lista</button>
+
+            <select id="selectorLista">
+                <option value="">Seleccionar lista</option>
+            </select>
+        </div>
+
         <div class="form-libro">
-        <input type="text" id="libroInput" placeholder="Nombre del libro">
+            <input type="text" id="libroInput" placeholder="Nombre del libro">
 
-        <select id="genero">
-            <option value="Ficción">Ficción</option>
-            <option value="No Ficción">No Ficción</option>
-            <option value="Ciencia">Ciencia</option>
-            <option value="Historia">Historia</option>
-        </select>
+            <select id="genero">
+                <option value="Ficción">Ficción</option>
+                <option value="Romance">Romance</option>
+                <option value="No Ficción">No Ficción</option>
+                <option value="Ciencia">Ciencia</option>
+                <option value="Historia">Historia</option>
+            </select>
 
-        <button id="agregarLibro">Agregar</button>
+            <button id="agregarLibro">Agregar</button>
         </div>
 
         <h3>Lista:</h3>
-        <ul id="listaLibros"></ul>
+        <div id="listaLibros"></div>
     </section>
 
     <!-- FOOTER -->

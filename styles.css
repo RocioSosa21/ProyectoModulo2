@@ -99,6 +99,23 @@ LITERATURA
     transform: scale(1.05);
 }
 
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+    padding: 12px;
+    background: #ecf0f1;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* hover suave */
+.item:hover {
+    background: #dfe6e9;
+    transform: scale(1.01);
+}
+
 /* =======================
 LISTA DE LIBROS
 ======================= */
@@ -137,6 +154,77 @@ LISTA DE LIBROS
 #listaLibros button:hover {
     background-color: #c0392b;
 }
+
+/* TEXTO FINALIZADO */
+.finalizado {
+    color: #1abc9c;
+    font-weight: bold;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+.item button {
+    border: none;
+    padding: 6px 10px;
+    margin-left: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* BOTÓN LEÍDO */
+.item button:first-of-type {
+    background-color: #1abc9c;
+    color: white;
+}
+
+/* BOTÓN ELIMINAR */
+.item button:last-of-type {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* hover */
+.item button:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+
+/* Listas */
+.listas {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.listas input,
+.listas select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.listas button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.listas button:hover {
+    background-color: #2980b9;
+}
+
+/* Boton leido */
+.leido {
+    color: #27ae60;
+    font-weight: bold;
+}
+
 
 /* =======================
 FOOTER
